@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privacy Policy — MotivateMe</title>
-  <meta name="description" content="MotivateMe privacy policy: what data is stored, what is never collected, and how to control your data. The entire extension is local-first; no analytics, no tracking, no remote calls.">
+  <meta name="description" content="MotivateMe privacy policy: what data is stored, what is never collected, and how to control your data. The extension is local-first with no analytics, no tracking, and no background network requests.">
   <style>
     :root {
       --bg: #fbfaf7;
@@ -15,8 +15,8 @@
       --border: rgba(0, 0, 0, 0.08);
       --shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.06);
       --max-w: 720px;
-      --serif: 'Source Serif 4', 'Noto Serif SC', Georgia, 'Times New Roman', serif;
-      --sans: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Songti SC', 'Noto Serif CJK SC', serif;
+      --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', system-ui, sans-serif;
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; }
@@ -34,7 +34,7 @@
       font-family: var(--serif);
       font-size: 42px;
       font-weight: 500;
-      letter-spacing: -0.02em;
+      letter-spacing: 0;
       line-height: 1.2;
       margin: 0 0 8px;
     }
@@ -42,7 +42,7 @@
       font-family: var(--serif);
       font-size: 22px;
       font-weight: 500;
-      letter-spacing: -0.01em;
+      letter-spacing: 0;
       margin: 48px 0 12px;
       padding-top: 16px;
       border-top: 1px solid var(--border);
@@ -76,9 +76,6 @@
     .callout strong { color: var(--text); }
     hr { border: 0; border-top: 1px solid var(--border); margin: 48px 0; }
     footer { color: var(--text-tertiary); font-size: 13px; margin-top: 64px; text-align: center; }
-    .lang { float: right; font-size: 13px; }
-    .lang a { color: var(--text-tertiary); margin-left: 8px; }
-    .lang a:hover { color: var(--accent); }
     @media (max-width: 600px) {
       h1 { font-size: 32px; }
       .wrap { padding: 40px 20px 64px; }
@@ -87,14 +84,8 @@
 </head>
 <body>
   <main class="wrap">
-    <div class="lang">
-      <a href="index.html">EN</a>
-      <a href="index.zh-CN.html">中文</a>
-      <a href="index.bn.html">বাংলা</a>
-    </div>
-
     <h1>Privacy Policy</h1>
-    <p class="meta">MotivateMe Chrome extension &nbsp;·&nbsp; Effective: 2026-06-03</p>
+    <p class="meta">MotivateMe Chrome extension &nbsp;·&nbsp; Effective: 2026-12-08</p>
 
     <p class="lede">MotivateMe is a Chrome extension that shows you a quote of your choosing on every new tab. This page explains exactly what data lives where.</p>
 
@@ -108,30 +99,32 @@
       <li>Your onboarding state (whether you've seen the welcome page)</li>
       <li>Your review-prompt state (whether you've seen/dismissed the 7-day review banner)</li>
       <li>A timestamp of your first saved quote (used to time the review banner)</li>
-      <li>The path of any backup file you've connected (so we can auto-save your quotes to it)</li>
-      <li>A counter of your daily opens (so we can show you the most-recent-quote logic)</li>
+      <li>Your file-sync mode and a browser-managed handle for a file you explicitly connect</li>
     </ul>
 
     <h2>What we never do</h2>
     <ul>
       <li><strong>No analytics.</strong> We do not collect, store, or transmit any usage data, telemetry, or events.</li>
-      <li><strong>No remote calls.</strong> The extension never makes network requests except when you explicitly click the "Support MotivateMe" donation link, which opens <code>ko-fi.com</code> in a new tab. The extension itself does not load any remote scripts.</li>
+      <li><strong>No background network requests.</strong> The extension does not load remote scripts, fonts, analytics, or telemetry. The privacy-policy and Ko-fi links open only after you click them.</li>
       <li><strong>No accounts.</strong> We do not require, accept, or store any user account information.</li>
       <li><strong>No tracking.</strong> We do not use cookies, fingerprinting, or any other tracking mechanism.</li>
     </ul>
 
     <div class="callout">
-      <strong>In plain English:</strong> the entire extension runs locally on your device. The only outbound traffic is the donation link, and only if you click it.
+      <strong>In plain English:</strong> the extension runs locally on your device. It makes no background network requests; outbound links open only if you click them.
     </div>
 
     <h2>Permissions</h2>
-    <p>The extension requests only two permissions from Chrome:</p>
+    <p>The extension requests only three permissions from Chrome:</p>
     <ul>
       <li>
         <strong><code>storage</code></strong>: Stores your quote list and preferences locally in <code>chrome.storage.local</code>. This data never leaves your device.
       </li>
       <li>
-        <strong><code>downloads</code></strong>: Used only for the user-initiated "Backup" feature. When you click "Backup now" in the Options page, this permission allows the extension to save your quote list as a JSON file to a location you choose. The extension never downloads anything automatically — this permission is invoked only by explicit user action. (Some browsers like Brave and Comet do not support the File System Access API; this permission is the fallback for those browsers.)
+        <strong><code>downloads</code></strong>: Used only for the optional write-only snapshot mode. After you explicitly enable snapshot mode, MotivateMe may update <code>motiveme-quotes.json</code> in Downloads when your local quote list changes. It cannot read or import that file through this permission. Backup uses the browser's normal file-download flow and does not require this permission. Some browsers such as Brave and Comet do not support the File System Access API, so snapshot mode is their file-sync fallback.
+      </li>
+      <li>
+        <strong><code>contextMenus</code></strong>: Adds the "Add to Motivate Me" item when you select text and open the context menu. This feature is enabled by default and can be turned off in Options. Only the text you explicitly select is processed, and text longer than 500 characters is rejected. MotivateMe does not inject content scripts, read pages automatically, or gain access to your browsing history.
       </li>
     </ul>
 
@@ -139,15 +132,16 @@
     <ul>
       <li><strong>Export</strong>: Click "Backup now" in Options to download your quotes as a JSON file.</li>
       <li><strong>Import</strong>: Click "Restore" in Options to load a JSON file you previously exported (or that was given to you).</li>
+      <li><strong>File sync</strong>: In Chrome or Edge, connect a local JSON file for two-way merging. In browsers without File System Access, Downloads mode writes a snapshot but does not import edits made to that file.</li>
       <li><strong>Clear all quotes</strong>: Click "Clear all quotes" in the Options footer to remove every quote — both the ones you added and the pre-loaded default set. You can add new ones anytime.</li>
-      <li><strong>Uninstall</strong>: Removing the extension deletes all data in <code>chrome.storage.local</code>. The extension does not sync anything to the cloud.</li>
+      <li><strong>Uninstall</strong>: Removing the extension deletes its browser storage and stored file handle. It does not delete backup or sync files you created on disk. The extension does not sync anything to the cloud.</li>
     </ul>
 
     <h2>Updates to this policy</h2>
     <p>If we make changes to what data is stored or how it is used, we will update this document and bump the extension version. Major changes will be called out in the Chrome Web Store update notes.</p>
 
     <h2>Contact</h2>
-    <p>If you have questions or concerns, please open an issue on the GitHub repository or email the maintainer.</p>
+    <p>If you have questions or concerns, please open an issue at <a href="https://github.com/xenstar/MotivateMe">github.com/xenstar/MotivateMe</a> or email <a href="mailto:taobaofy.com@gmail.com">taobaofy.com@gmail.com</a>.</p>
 
     <hr>
 
