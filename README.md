@@ -1,6 +1,6 @@
 <div align="center">
 
-<h1>MotivateMe</h1>
+<h1>💡 MotivateMe</h1>
 
 <p><strong>Turn every new tab into a reminder you chose.</strong></p>
 
