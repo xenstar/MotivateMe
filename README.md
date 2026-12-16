@@ -6,18 +6,14 @@
 
 <p>Your goals, prayers, and quotes.</p>
 
+
 [![Install MotivateMe from the Chrome Web Store][chrome-web-store-shield]][chromewebstore-link]
 [![Free][free-shield]][chromewebstore-link]
 [![Local-first][local-first-shield]][privacy-policy-link]
 [![No tracking][no-tracking-shield]][privacy-policy-link]
 [![3 languages][languages-shield]][chromewebstore-link]
-
-<br/>
-
 [![GitHub stars][github-stars-shield]][github-stars-link]
-[![GitHub forks][github-forks-shield]][github-forks-link]
-[![GitHub issues][github-issues-shield]][github-issues-link]
-[![Last commit][github-last-commit-shield]][github-last-commit-link]
+
 
 </div>
 
